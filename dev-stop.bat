@@ -1,0 +1,7 @@
+@echo off
+echo Stopping development environment...
+
+REM Stop Docker containers
+docker-compose -f docker-compose.dev.yml down
+
+echo Development environment stopped!

@@ -1,0 +1,25 @@
+version: "3.8"
+services:
+  user:
+    build: ./services/user
+    container_name: user-api
+    environment:
+      - REDIS_ADDR=host.docker.internal:6379
+      - DB_HOST=host.docker.internal
+      - DB_PORT=3306
+      - DB_USER=golang
+      - DB_PASS=123123
+      - DB_NAME=vnecommerce
+    ports:
+      - "8081:8081"
+
+  vnecommerce:
+    build:
+      context: ./front-end
+    container_name: vnecommerce-app
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8081
+    depends_on:
+      - user
+    ports:
+      - "3000:3000"
